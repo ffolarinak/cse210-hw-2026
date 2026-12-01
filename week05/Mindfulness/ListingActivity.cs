@@ -1,6 +1,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 
 public class ListingActivity : Activity
 {
@@ -51,17 +52,44 @@ public class ListingActivity : Activity
 
         DateTime endTime = DateTime.Now.AddSeconds(GetDuration());
 
-        while (DateTime.Now < endTime)
+       while (DateTime.Now < endTime)
+{
+    Console.Write("> ");
+
+    string answer = "";
+
+    while (DateTime.Now < endTime)
+    {
+        if (Console.KeyAvailable)
         {
-            Console.Write("> ");
+            ConsoleKeyInfo key = Console.ReadKey(true);
 
-            string answer = Console.ReadLine();
-
-            if (DateTime.Now < endTime && !string.IsNullOrWhiteSpace(answer))
+            if (key.Key == ConsoleKey.Enter)
             {
-                _responses.Add(answer);
+                Console.WriteLine();
+                break;
+            }
+            else if (key.Key == ConsoleKey.Backspace)
+            {
+                if (answer.Length > 0)
+                {
+                    answer = answer.Substring(0, answer.Length - 1);
+                    Console.Write("\b \b");
+                }
+            }
+            else if (!char.IsControl(key.KeyChar))
+            {
+                answer += key.KeyChar;
+                Console.Write(key.KeyChar);
             }
         }
+    }
+
+    if (!string.IsNullOrWhiteSpace(answer))
+    {
+        _responses.Add(answer);
+    }
+}
 
         Console.WriteLine();
         Console.WriteLine($"You listed {_responses.Count} items!");

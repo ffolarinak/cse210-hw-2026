@@ -78,7 +78,7 @@ public class ReflectionActivity : Activity
 
             Console.WriteLine();
             Console.WriteLine(question);
-            ShowSpinner(5);
+            ShowSpinnerUntil(endTime);
         }
 
         EndMessage();

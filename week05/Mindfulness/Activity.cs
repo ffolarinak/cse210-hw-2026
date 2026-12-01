@@ -60,6 +60,25 @@ public class Activity
         }
     }
 
+public void ShowSpinnerUntil(DateTime endTime)
+{
+    List<string> animation = new List<string>()
+    {
+        "|", "/", "-", "\\"
+    };
+
+    int index = 0;
+
+    while (DateTime.Now < endTime)
+    {
+        Console.Write(animation[index]);
+        Thread.Sleep(100);
+        Console.Write("\b \b");
+
+        index = (index + 1) % animation.Count;
+    }
+}
+
     public void ShowCountDown(int seconds)
     {
         for (int i = seconds; i > 0; i--)

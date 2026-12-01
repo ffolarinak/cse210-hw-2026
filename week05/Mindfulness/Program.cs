@@ -1,6 +1,12 @@
-
 using System;
 
+// Creativity features:
+// 1. Validates that the session duration is a positive number.
+// 2. Prevents reflection questions from repeating until all have been used.
+// 3. Saves completed activity sessions to a history file.
+
+class Program
+{
 class Program
 {
     static void Main(string[] args)
